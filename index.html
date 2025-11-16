@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Juliana Ferreira Massoterapia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Massoterapia especializada em bem-estar, relaxamento e cuidado integral. Agende sua sessão com Juliana Ferreira." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Paleta base – ajuste para a identidade da Juliana */
+      --bg: #f6f3ef;
+      --surface: #ffffff;
+      --primary: #c58b6b;    /* terracota suave */
+      --primary-dark: #a26a4c;
+      --accent: #8a5c4e;
+      --text: #2f3437;
+      --muted: #7b8287;
+      --border: #e2d9cf;
+      --shadow-soft: 0 14px 30px rgba(0,0,0,0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #faf7f2 0, #f4eee7 30%, #f6f3ef 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 18px 40px;
+    }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(246,243,239,0.9);
+      border-bottom: 1px solid rgba(226,217,207,0.7);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #ffe8d6, #c58b6b);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      font-size: 22px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo-text span:first-child {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: .03em;
+    }
+
+    .logo-text span:last-child {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--primary);
+      transition: width .2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary-sm {
+      display: none;
+    }
+
+    .menu-toggle {
+      border: none;
+      background: transparent;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: #3a3a3a;
+      position: absolute;
+      transition: all .22s ease;
+    }
+
+    .menu-toggle span::before {
+      transform: translateY(-5px);
+    }
+
+    .menu-toggle span::after {
+      transform: translateY(5px);
+    }
+
+    .menu-toggle.active span {
+      background: transparent;
+    }
+
+    .menu-toggle.active span::before {
+      transform: rotate(45deg);
+    }
+
+    .menu-toggle.active span::after {
+      transform: rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 18px 14px;
+      border-top: 1px solid rgba(226,217,207,0.8);
+      background: rgba(246,243,239,0.96);
+    }
+
+    .mobile-menu a {
+      font-size: 14px;
+      padding: 6px 0;
+    }
+
+    .mobile-menu .btn-primary {
+      width: 100%;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* BOTÕES */
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .18s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(197,139,107,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(197,139,107,0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.8);
+      border-color: rgba(138,92,78,0.22);
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(197,139,107,0.09);
+      color: var(--accent);
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 5px rgba(197,139,107,0.25);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 22px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero-text h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      line-height: 1.1;
+      margin: 14px 0 10px;
+      letter-spacing: .01em;
+    }
+
+    .hero-text h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at 0 0, #fff7f0, #ffffff);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-photo {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      min-height: 160px;
+      background: linear-gradient(135deg, #f9e0d0, #f3d0b9);
+    }
+
+    .hero-photo::after {
+      content: "Substituir pela foto real";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: rgba(0,0,0,0.45);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-mini-title {
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+      margin: 6px 0;
+    }
+
+    .hero-badge {
+      margin-top: 8px;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(127, 86, 65, 0.07);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(197,139,107,0.45);
+    }
+
+    /* SEÇÕES GENÉRICAS */
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-family: "Playfair Display", serif;
+      letter-spacing: .03em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* SOBRE */
+
+    .sobre-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 16px;
+    }
+
+    .sobre-text p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .sobre-text p + p {
+      margin-top: 8px;
+    }
+
+    .sobre-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .sobre-tag {
+      font-size: 11px;
+      background: #f6ebe2;
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      color: #7c4f38;
+    }
+
+    .sobre-highlight {
+      font-size: 12px;
+      color: var(--muted);
+      border-left: 2px solid rgba(197,139,107,0.5);
+      padding-left: 10px;
+      margin-top: 10px;
+    }
+
+    /* SERVIÇOS */
+
+    .cards-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(226,217,207,0.9);
+      padding: 12px 14px 13px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .service-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .service-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .service-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .pill-soft {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f6ebe2;
+      color: #7a4f38;
+      font-size: 11px;
+    }
+
+    /* AGENDA */
+
+    .agenda-card {
+      background: radial-gradient(circle at 0 0, #fffaf6, #ffffff);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 16px 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .agenda-info {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .agenda-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .field label {
+      font-weight: 500;
+    }
+
+    .field span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,0.06);
+      padding: 8px 13px;
+      font-size: 13px;
+      font-family: inherit;
+      background: rgba(255,255,255,0.9);
+      outline: none;
+      transition: border .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .field textarea {
+      border-radius: 16px;
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(197,139,107,0.9);
+      box-shadow: 0 0 0 1px rgba(197,139,107,0.3);
+      background: #fff;
+    }
+
+    .agenda-inline {
+      display: grid;
+      gap: 8px;
+    }
+
+    /* GALERIA */
+
+    .gallery-grid {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e1d5c8;
+      position: relative;
+      min-height: 100px;
+    }
+
+    .gallery-item::after {
+      content: "Foto";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: rgba(0,0,0,0.48);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    /* DEPOIMENTOS */
+
+    .testimonials-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      padding: 16px 16px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials-track {
+      display: flex;
+      transition: transform .35s ease;
+    }
+
+    .testimonial {
+      min-width: 100%;
+      padding-right: 6px;
+    }
+
+    .testimonial-text {
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-author {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .testimonial-author strong {
+      color: var(--text);
+    }
+
+    .testimonial-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      justify-content: flex-end;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.16);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(197,139,107,0.32);
+    }
+
+    /* PREÇOS & PACOTES – ABAS */
+
+    .tabs {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 14px 10px;
+    }
+
+    .tabs-header {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: #f4ebe3;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .18s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    .tab-panels {
+      margin-top: 5px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .price-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .price-card {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(226,217,207,0.9);
+      padding: 10px 12px 12px;
+      background: #fffaf7;
+      display: grid;
+      gap: 4px;
+    }
+
+    .price-card:nth-child(even) {
+      background: #ffffff;
+    }
+
+    .price-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-name {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .price-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .price-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .price-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      gap: 10px;
+    }
+
+    .price-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid rgba(197,139,107,0.4);
+      padding: 5px 12px;
+      font-size: 11.5px;
+      background: #fff;
+      cursor: pointer;
+      transition: all .18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      background: #fff5ee;
+    }
+
+    /* CONTATO / FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(226,217,207,0.85);
+      padding-top: 16px;
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-top {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .social {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    /* RESPONSIVO */
+
+    @media (min-width: 640px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .sobre-card {
+        grid-template-columns: 2.1fr 1.1fr;
+        align-items: center;
+      }
+
+      .agenda-inline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .btn-primary-sm {
+        display: inline-flex;
+      }
+
+      .mobile-menu {
+        display: none !important;
+      }
+
+      .hero {
+        padding: 28px 0 40px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .price-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .agenda-card {
+        grid-template-columns: 1.4fr 1.2fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1.6fr 1.2fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-text h1 {
+        font-size: 40px;
+      }
+
+      .page {
+        padding-bottom: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-mark">J</div>
+        <div class="logo-text">
+          <span>Juliana Ferreira</span>
+          <span>Massoterapia & Bem-estar</span>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#agenda">Agenda</a>
+          <a href="#galeria">Fotos</a>
+          <a href="#depoimentos">Feedbacks</a>
+          <a href="#precos">Planos</a>
+        </div>
+        <a class="btn-primary btn-primary-sm" href="https://wa.me/SEU_NUMERO_WHATSAPP?text=Olá,%20quero%20agendar%20uma%20massagem">
+          Agendar agora
+        </a>
+        <button class="menu-toggle" aria-label="Menu">
+          <span></span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#depoimentos">Feedbacks</a>
+      <a href="#precos">Planos</a>
+      <a class="btn-primary" href="https://wa.me/SEU_NUMERO_WHATSAPP?text=Olá,%20quero%20agendar%20uma%20massagem">
+        Agendar pelo WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="chip">
+            <span class="chip-dot"></span>
+            Sessões personalizadas de cuidado e presença
+          </div>
+          <h1>Massoterapia para desacelerar, respirar e <span>recomeçar por dentro.</span></h1>
+          <p class="hero-sub">
+            Espaço pensado para acolher corpo e mente. Massagens terapêuticas, relaxantes e drenagens
+            com foco em bem-estar profundo e resultados reais.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn-primary" href="https://wa.me/SEU_NUMERO_WHATSAPP?text=Olá,%20quero%20agendar%20uma%20sessão">
+              Agendar sessão
+            </a>
+            <a class="btn-outline" href="#precos">
+              Ver tabela de preços
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span class="hero-meta-dot"></span> Atendimento com hora marcada
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-dot"></span> Mais de 100 clientes atendidos
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-card">
+            <div class="hero-photo">
+              <!-- Trocar por foto real da Juliana / espaço -->
+            </div>
+            <div>
+              <div class="hero-tag">Massoterapia Integrativa</div>
+              <div class="hero-mini-title">Toque consciente, respiração e presença.</div>
+              <p style="font-size:12.5px;color:var(--muted);">
+                Cada sessão é desenhada de acordo com o que seu corpo e sua rotina precisam hoje.
+              </p>
+              <div class="hero-badge">
+                <span></span> Agenda com horários selecionados para garantir qualidade no atendimento.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Sobre a Juliana</h2>
+          <p class="section-sub">Um espaço de massoterapia que combina técnica, escuta e cuidado estético do ambiente.</p>
+        </div>
+      </div>
+
+      <div class="sobre-card">
+        <div class="sobre-text">
+          <p>
+            Aqui o tempo desacelera. Cada sessão é pensada para que você se sinta acolhida(o), respeitada(o)
+            e em segurança, desde o primeiro contato até o pós-atendimento.
+          </p>
+          <p>
+            Juliana une massoterapia, estudo contínuo e sensibilidade para criar protocolos
+            que ajudam a aliviar tensões, melhorar o sono, reduzir dores e trazer mais leveza para o dia a dia.
+          </p>
+          <div class="sobre-tags">
+            <span class="sobre-tag">Atendimento individualizado</span>
+            <span class="sobre-tag">Ambiente aconchegante</span>
+            <span class="sobre-tag">Técnicas atualizadas</span>
+          </div>
+          <div class="sobre-highlight">
+            Ideal para quem está em rotina intensa, sente sobrecarga física/mental ou deseja um ritual fixo de autocuidado.
+          </div>
+        </div>
+        <div>
+          <div class="gallery-item" style="min-height:140px;">
+            <!-- Pode usar aqui uma foto vertical do espaço / maca -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Principais serviços</h2>
+          <p class="section-sub">Escolha o tipo de massagem de acordo com o seu momento e objetivo de cuidado.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="service-card">
+          <div class="service-title">Massagem Relaxante</div>
+          <div class="service-desc">
+            Toques suaves e contínuos para soltar tensões do dia a dia, reduzir níveis de estresse e melhorar o sono.
+          </div>
+          <div class="service-meta">
+            <span class="pill-soft">Sessão ~ 60min</span>
+            <span style="font-size:12px;color:var(--accent);">Foco em bem-estar</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-title">Massagem Terapêutica</div>
+          <div class="service-desc">
+            Manobras específicas em pontos de dor, rigidez e sobrecarga muscular para alívio progressivo.
+          </div>
+          <div class="service-meta">
+            <span class="pill-soft">Sessão ~ 60–75min</span>
+            <span style="font-size:12px;color:var(--accent);">Tensões crônicas</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-title">Drenagem Linfática</div>
+          <div class="service-desc">
+            Técnica suave para favorecer a circulação, reduzir inchaços e promover sensação de leveza corporal.
+          </div>
+          <div class="service-meta">
+            <span class="pill-soft">Sessão ~ 60min</span>
+            <span style="font-size:12px;color:var(--accent);">Edema & retenção</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section id="agenda">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Agenda & agendamentos</h2>
+          <p class="section-sub">
+            Preencha os dados abaixo e envie sua solicitação. Você receberá o retorno com opções de dia e horário.
+          </p>
+        </div>
+      </div>
+
+      <div class="agenda-card">
+        <div>
+          <p class="agenda-info">
+            Os horários são organizados para garantir silêncio, tempo de preparo do ambiente e um atendimento sem pressa.
+            Selecione o tipo de sessão e informe sua disponibilidade.
+          </p>
+          <p class="agenda-info" style="margin-top:8px;">
+            Se preferir um contato mais direto, você pode <strong>agendar pelo WhatsApp</strong>:
+          </p>
+          <a class="btn-outline" href="https://wa.me/SEU_NUMERO_WHATSAPP?text=Olá,%20quero%20agendar%20uma%20sessão%20de%20massagem">
+            Abrir WhatsApp
+          </a>
+        </div>
+
+        <form class="agenda-form" onsubmit="enviarWhatsApp(event)">
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" required placeholder="Como você prefere ser chamada(o)?" />
+          </div>
+          <div class="field">
+            <label for="contato">WhatsApp</label>
+            <input id="contato" name="contato" required placeholder="(DDD) 00000-0000" />
+          </div>
+
+          <div class="agenda-inline">
+            <div class="field">
+              <label for="tipo">Tipo de sessão</label>
+              <select id="tipo" name="tipo" required>
+                <option value="">Selecione</option>
+                <option>Massagem Relaxante</option>
+                <option>Massagem Terapêutica</option>
+                <option>Drenagem Linfática</option>
+                <option>Pacote de Sessões</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dia">Preferência de dia</label>
+              <select id="dia" name="dia">
+                <option value="">Selecione</option>
+                <option>Segunda a sexta</option>
+                <option>Só finais de semana</option>
+                <option>Somente durante a semana à noite</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="horario">Horário</label>
+              <select id="horario" name="horario">
+                <option value="">Selecione</option>
+                <option>Manhã</option>
+                <option>Tarde</option>
+                <option>Noite</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="obs">Observações</label>
+            <span>Conte rapidamente seu objetivo (dor específica, relaxar, pós-operatório, etc.).</span>
+            <textarea id="obs" name="obs" placeholder="Ex.: sinto muita tensão em ombros e pescoço..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            Enviar pedido de agendamento
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Um pouco do espaço</h2>
+          <p class="section-sub">
+            Substitua os blocos abaixo pelas fotos oficiais do Instagram: detalhes, ambiente e momentos de sessão.
+          </p>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item"></div>
+        <div class="gallery-item"></div>
+        <div class="gallery-item"></div>
+        <div class="gallery-item"></div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Feedbacks de clientes</h2>
+          <p class="section-sub">
+            Transforme os comentários do Instagram em depoimentos organizados, ajudando novas pessoas a confiarem no seu trabalho.
+          </p>
+        </div>
+      </div>
+
+      <div class="testimonials-card">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <div class="testimonial">
+            <p class="testimonial-text">
+              “Experiência maravilhosa! Saí da sessão outra pessoa, muito mais leve. A Ju tem uma energia calma que
+              transmite segurança do início ao fim.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Cliente A.</strong> • Massagem relaxante
+            </div>
+          </div>
+          <div class="testimonial">
+            <p class="testimonial-text">
+              “Eu estava com dor crônica nas costas há meses. Depois de algumas sessões terapêuticas, voltei a me movimentar com muito menos dor.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Cliente B.</strong> • Massagem terapêutica
+            </div>
+          </div>
+          <div class="testimonial">
+            <p class="testimonial-text">
+              “A drenagem foi incrível, senti resultado já na primeira semana. Além disso, o ambiente é lindo e super aconchegante.”
+            </p>
+            <div class="testimonial-author">
+              <strong>Cliente C.</strong> • Drenagem linfática
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-nav">
+          <div class="dot active" data-slide="0"></div>
+          <div class="dot" data-slide="1"></div>
+          <div class="dot" data-slide="2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREÇOS & PACOTES -->
+    <section id="precos">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Tabela de preços & pacotes</h2>
+          <p class="section-sub">
+            Visualize valores por sessão e condições especiais para pacotes. Depois é só finalizar a compra online.
+          </p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="sessao">Sessão avulsa</button>
+          <button class="tab-btn" data-tab="pacotes">Pacotes</button>
+        </div>
+
+        <div class="tab-panels">
+          <!-- SESSÕES AVULSAS -->
+          <div class="tab-panel active" id="tab-sessao">
+            <div class="price-grid">
+              <div class="price-card">
+                <div class="price-header">
+                  <div class="price-name">Massagem Relaxante</div>
+                  <div class="price-value">R$ 000,00</div>
+                </div>
+                <div class="price-desc">
+                  Sessão individual de aproximadamente 60 minutos, ideal para aliviar o estresse do dia.
+                </div>
+                <div class="price-foot">
+                  <div class="price-note">Pagamento via PIX, cartão ou na hora.</div>
+                  <button class="btn-ghost" onclick="comprar('relaxante')">
+                    Comprar agora
+                  </button>
+                </div>
+              </div>
+
+              <div class="price-card">
+                <div class="price-header">
+                  <div class="price-name">Massagem Terapêutica</div>
+                  <div class="price-value">R$ 000,00</div>
+                </div>
+                <div class="price-desc">
+                  Foco em pontos específicos de dor e tensões musculares. Avaliação prévia rápida.
+                </div>
+                <div class="price-foot">
+                  <div class="price-note">Valores podem variar conforme protocolo.</div>
+                  <button class="btn-ghost" onclick="comprar('terapeutica')">
+                    Comprar agora
+                  </button>
+                </div>
+              </div>
+
+              <div class="price-card">
+                <div class="price-header">
+                  <div class="price-name">Drenagem Linfática</div>
+                  <div class="price-value">R$ 000,00</div>
+                </div>
+                <div class="price-desc">
+                  Manobras suaves para favorecer drenagem de líquidos, melhora da circulação e sensação de leveza.
+                </div>
+                <div class="price-foot">
+                  <div class="price-note">Consulte condições para acompanhamento frequente.</div>
+                  <button class="btn-ghost" onclick="comprar('drenagem')">
+                    Comprar agora
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PACOTES -->
+          <div class="tab-panel" id="tab-pacotes">
+            <div class="price-grid">
+              <div class="price-card">
+                <div class="price-header">
+                  <div class="price-name">Pacote Relaxamento 4 Sessões</div>
+                  <div class="price-value">R$ 000,00</div>
+                </div>
+                <div class="price-desc">
+                  4 sessões de massagem relaxante para usar em até X semanas. Ideal para criar rotina de autocuidado.
+                </div>
+                <div class="price-foot">
+                  <div class="price-note">Economia em relação à sessão avulsa.</div>
+                  <button class="btn-ghost" onclick="comprar('pacote-relaxamento')">
+                    Comprar pacote
+                  </button>
+                </div>
+              </div>
+
+              <div class="price-card">
+                <div class="price-header">
+                  <div class="price-name">Pacote Terapêutico</div>
+                  <div class="price-value">R$ 000,00</div>
+                </div>
+                <div class="price-desc">
+                  Protocolo com X sessões focadas em dor específica (ex.: lombar, pescoço, ombros).
+                </div>
+                <div class="price-foot">
+                  <div class="price-note">Planejamento definido na primeira consulta.</div>
+                  <button class="btn-ghost" onclick="comprar('pacote-terapeutico')">
+                    Comprar pacote
+                  </button>
+                </div>
+              </div>
+
+              <div class="price-card">
+                <div class="price-header">
+                  <div class="price-name">Pacote Drenagem Linfática</div>
+                  <div class="price-value">R$ 000,00</div>
+                </div>
+                <div class="price-desc">
+                  X sessões de drenagem para resultados contínuos, principalmente em casos de retenção de líquidos.
+                </div>
+                <div class="price-foot">
+                  <div class="price-note">Condições especiais para pagamento à vista.</div>
+                  <button class="btn-ghost" onclick="comprar('pacote-drenagem')">
+                    Comprar pacote
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:11px;color:var(--muted);margin-top:10px;">
+          * Valores acima são demonstrativos. Atualize com a tabela oficial. Integre os botões “Comprar” com seu gateway de pagamento (ex.: link de pagamento, Mercado Pago, etc.).
+        </p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div>
+          <div class="logo-text" style="margin-bottom:6px;">
+            <span>Juliana Ferreira</span>
+            <span>Massoterapia & Bem-estar</span>
+          </div>
+          <p>
+            Sessões de massoterapia em ambiente acolhedor, com atenção real à sua história, ao seu corpo e ao seu tempo.
+          </p>
+        </div>
+        <div>
+          <div class="footer-links">
+            <a href="https://www.instagram.com/julianaf.massoterapia" target="_blank" class="social">
+              Instagram
+            </a>
+            <!-- Substituir pelos links reais -->
+            <span class="social">Endereço • Cidade / Bairro</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="anoAtual"></span> Juliana Ferreira Massoterapia.</span>
+        <span>Desenvolvido com cuidado em HTML, CSS &amp; amor pelo detalhe.</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // MENU MOBILE
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuToggle.addEventListener('click', () => {
+      const active = menuToggle.classList.toggle('active');
+      mobileMenu.style.display = active ? 'flex' : 'none';
+    });
+
+    // FECHAR MENU AO CLICAR EM ALGUM LINK
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        mobileMenu.style.display = 'none';
+      });
+    });
+
+    // TESTEMUNHOS – SLIDER SIMPLES
+    const track = document.getElementById('testimonialsTrack');
+    const dots = document.querySelectorAll('.dot');
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const index = Number(dot.dataset.slide);
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+      });
+    });
+
+    // TABS PREÇOS
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        tabPanels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === `tab-${tab}`);
+        });
+      });
+    });
+
+    // SIMULA "COMPRAR" – HOJE VAI PRO WHATSAPP / PLACEHOLDER
+    function comprar(plano) {
+      const msg = encodeURIComponent(`Olá, quero comprar: ${plano}. Pode me passar os detalhes e formas de pagamento?`);
+      window.open(`https://wa.me/SEU_NUMERO_WHATSAPP?text=${msg}`, '_blank');
+    }
+
+    // FORMULÁRIO AGENDA – REDIRECIONA PARA WHATSAPP COM MENSAGEM FORMATADA
+    function enviarWhatsApp(event) {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const contato = document.getElementById('contato').value;
+      const tipo = document.getElementById('tipo').value;
+      const dia = document.getElementById('dia').value;
+      const horario = document.getElementById('horario').value;
+      const obs = document.getElementById('obs').value;
+
+      const texto = `
+Olá, Juliana! :) 
+
+Gostaria de agendar uma sessão.
+
+Nome: ${nome}
+WhatsApp: ${contato}
+Tipo de sessão: ${tipo || "-"}
+Preferência de dia: ${dia || "-"}
+Horário: ${horario || "-"}
+
+Observações:
+${obs || "-"}
+
+Enviado pelo site.
+      `.trim();
+
+      const url = `https://wa.me/SEU_NUMERO_WHATSAPP?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+    }
+
+    // ANO AUTOMÁTICO NO RODAPÉ
+    document.getElementById('anoAtual').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
